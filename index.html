@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Giveaway Entry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h2>Roblox Giveaway Entry</h2>
+
+  <form id="giveawayForm">
+    <input type="text" id="username" placeholder="Roblox Username" required><br><br>
+    <textarea id="reason" placeholder="Why should you win?" required></textarea><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    const webhookURL = "https://discord.com/api/webhooks/1454200901995598117/s06PfBI9i1J1n7LWs8ajUdWF6LkzI4VVqfhgd4WY5TcwKC_a9reoFGMvUT4Y0GYv3p6a";
+
+    document.getElementById("giveawayForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const reason = document.getElementById("reason").value;
+
+      fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          embeds: [{
+            title: "🎁 New Giveaway Entry",
+            color: 3447003,
+            fields: [
+              { name: "Username", value: username },
+              { name: "Reason", value: reason }
+            ]
+          }]
+        })
+      })
+      .then(() => {
+        document.getElementById("status").innerText = "✅ Entry sent!";
+        document.getElementById("giveawayForm").reset();
+      })
+      .catch(() => {
+        document.getElementById("status").innerText = "❌ Failed to send entry.";
+      });
+    });
+  </script>
+</body>
+</html>
